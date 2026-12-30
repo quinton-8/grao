@@ -1,0 +1,31 @@
+{
+  "name": "grao",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Social platform connecting people by where they work and what they do for real ground-level user feedback and peer problem solving.",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=9.0.0"
+  },
+  "scripts": {
+    "dev:api": "npm --workspace @grao/api run dev",
+    "dev:web": "npm --workspace @grao/web run dev",
+    "build": "npm --workspace @grao/shared run build && npm --workspace @grao/ui run build && npm --workspace @grao/db run build && npm --workspace @grao/api run build && npm --workspace @grao/web run build",
+    "typecheck": "npm --workspaces --if-present run typecheck",
+    "test": "npm --workspaces --if-present run test",
+    "db:migrate": "npm --workspace @grao/db run migrate",
+    "db:seed": "npm --workspace @grao/db run seed",
+    "infra:up": "docker compose up -d",
+    "infra:down": "docker compose down",
+    "infra:logs": "docker compose logs -f"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}
